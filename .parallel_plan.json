@@ -1,0 +1,28 @@
+{
+  "created_at": "2026-03-09T13:54:02.007247+00:00",
+  "max_parallelism": 3,
+  "total_issues": 14,
+  "tiers": [
+    {
+      "tier": 4,
+      "description": "feature (integration features)",
+      "sequential": false,
+      "issue_ids": [
+        "M2A-190",
+        "M2A-191",
+        "M2A-192",
+        "M2A-193",
+        "M2A-194",
+        "M2A-195",
+        "M2A-196",
+        "M2A-197",
+        "M2A-198",
+        "M2A-199",
+        "M2A-200",
+        "M2A-201",
+        "M2A-202",
+        "M2A-203"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "project": "jpp - JSON Pretty Printer CLI",
+  "language": "Go",
+  "last_updated": "2026-03-09",
+  "codebase_patterns": {
+    "framework": "Go CLI with flag stdlib",
+    "file_structure": "flat package main with focused single-responsibility files",
+    "entry_point": "main.go",
+    "build_command": "go build -o jpp .",
+    "test_command": "go test -v ./...",
+    "start_command": "./init.sh"
+  },
+  "common_mistakes_to_avoid": [
+    "Unbounded memory reads: Always use io.LimitReader for stdin and os.Stat size check before os.ReadFile",
+    "UTF-16 conversion: Handle surrogate pairs (0xD800-0xDFFF) correctly - simple byte pair approach fails for non-BMP characters",
+    "JSON float64 precision: json.Unmarshal to interface{} loses precision for integers > 2^53 - use json.Number if needed",
+    "Variable shadowing in type assertions: declare variable inside if-ok block only, not before",
+    "String escaping: Must handle ALL RFC 8259 control chars including \\b \\f and U+0000-U+001F range",
+    "Recursive formatters need max depth limits (use const maxDepth = 1000) to prevent stack overflow",
+    "TTY detection: always check error from os.Stdout.Stat() - don't use zero value on error",
+    "Format() return signature: should return (string, error) not just string to propagate depth errors",
+    "Multiple CLI args: validate flag.NArg() > 1 to avoid silent data loss",
+    "Indent validation: add range check (0-16) after flag.Parse()"
+  ],
+  "security_patterns": {
+    "input_size_limit": "100MB via io.LimitReader and os.Stat pre-check",
+    "depth_limit": "const maxDepth = 1000 checked in recursive writeValue()",
+    "string_escaping": "RFC 8259 compliant via escapeString() covering all control chars",
+    "encoding_errors": "Return error on invalid UTF-8 instead of silent replacement",
+    "file_path_errors": "Use generic error messages, not system error details"
+  },
+  "architecture_decisions": {
+    "color_library": "github.com/fatih/color v1.15.0 - only external dependency",
+    "tty_detection": "os.Stdout.Stat() + ModeCharDevice check (not golang.org/x/term)",
+    "json_parsing": "encoding/json Unmarshal to interface{} - acceptable for pretty-printer",
+    "formatter_design": "Formatter struct with Config - Format() returns (string, error)",
+    "highlighter_design": "Highlighter struct with color.Color fields - disabled via color.NoColor global"
+  },
+  "environment_notes": {
+    "go_toolchain": "NOT available in CI environment - cannot run go build/test",
+    "playwright": "Chromium not installed - browser_install permission required",
+    "allowed_commands": "Standard bash, git, npx (but not go, apt)"
+  }
+}

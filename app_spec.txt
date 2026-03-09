@@ -1,0 +1,319 @@
+# Syntax-Highlighted JSON Pretty Printer CLI (jpp) - App Specification
+
+---
+
+## Overview
+
+This command-line tool, `jpp`, aims to provide developers with a fast and convenient way to format and inspect JSON data. It accepts JSON input from standard input (stdin) or a specified file, automatically detects the encoding, and outputs a human-readable, syntax-highlighted version to the terminal. The core functionality focuses on clear formatting with proper indentation and visual cues to enhance readability, making it easier to identify nested structures, data types, and potential errors within the JSON data. This streamlined approach enables quicker debugging and data analysis during development workflows.
+
+**Problem Statement**: Developers often work with unformatted JSON data, such as API responses or configuration files, making it difficult to quickly understand the data structure and identify potential errors. Existing solutions may be cumbersome, slow, or lack syntax highlighting, hindering developer productivity.
+
+**Market Context**: The market for developer tools includes numerous JSON formatters, both online and as command-line utilities. However, many existing tools lack syntax highlighting, are slow, or require extensive configuration. `jpp` can differentiate itself by prioritizing speed, simplicity, and excellent syntax highlighting out-of-the-box. Potential competitors include `jq` (which is more powerful but also more complex), online JSON formatters, and IDE-integrated formatting tools. The key to success is providing a lightweight, readily accessible tool that addresses a specific, common need efficiently. `jpp` should position itself as a fast, beautiful, and easy-to-use alternative to existing JSON formatting solutions.
+
+---
+
+## Tech Stack
+
+- Go 1.19+
+- github.com/fatih/color
+- encoding/json (stdlib)
+- flag (stdlib)
+
+---
+
+## Architecture
+
+# jpp - JSON Pretty Printer CLI MVP Blueprint
+
+## Architecture Overview
+
+Single-threaded CLI application built as a monolithic executable in Go. The architecture follows a simple pipeline pattern: Input → Parse → Format → Highlight → Output. No external services, databases, or complex infrastructure required. The tool operates as a standard Unix utility, reading from stdin or files and writing to stdout.
+
+## Tech Stack
+
+- **Language**: Go 1.19+
+- **JSON Parsing**: Standard library `encoding/json`
+- **Terminal Colors**: `github.com/fatih/color` (only external dependency)
+- **CLI Arguments**: Standard library `flag` package
+- **File I/O**: Standard library `os` and `io` packages
+- **Build**: Single `go build` command producing static binary
+
+**Why Go**: Fast compilation, excellent JSON support, cross-platform binaries, minimal runtime dependencies, and strong standard library for CLI tools.
+
+## Key Components
+
+### 1. Input Handler (`input.go`)
+Manages input source detection and reading. Automatically detects whether input comes from stdin, file argument, or piped data. Handles encoding detection (UTF-8, UTF-16) using Go's `unicode/utf8` package. Returns raw JSON bytes for processing.
+
+### 2. JSON Parser (`parser.go`)
+Wraps Go's standard `json.Unmarshal` with enhanced error reporting. Validates JSON syntax and provides meaningful error messages with line/column numbers for malformed input. Returns structured data as `interface{}` for formatting.
+
+### 3. Formatter (`formatter.go`)
+Core formatting engine that traverses parsed JSON structure recursively. Implements configurable indentation (default 2 spaces), handles nested objects/arrays, and maintains proper JSON syntax. Produces formatted string output with consistent spacing.
+
+### 4. Syntax Highlighter (`highlighter.go`)
+Applies ANSI color codes to different JSON elements using the `color` package. Color scheme: blue for keys, green for strings, yellow for numbers, red for booleans/null, white for structural characters. Detects terminal capability and disables colors for non-TTY output.
+
+### 5. CLI Controller (`main.go`)
+Entry point handling command-line arguments, orchestrating the pipeline, and managing error output. Implements standard Unix exit codes (0 for success, 1 for errors). Provides help text and version information.
+
+### 6. Configuration (`config.go`)
+Simple struct-based configuration for formatting options (indent size, color scheme, compact mode). No external config files - all options via CLI flags. Includes sensible defaults for immediate usability.
+
+### 7. Error Handler (`errors.go`)
+Centralized error handling with user-friendly messages. Wraps technical JSON parsing errors into readable format. Handles common scenarios like empty input, invalid JSON, and file not found.
+
+## Implementation Phases
+
+### Phase 1: Core Functionality (Week 1)
+**Files**: `main.go`, `input.go`, `parser.go`, `formatter.go`, `errors.go`
+
+- Implement basic JSON parsing and pretty-printing
+- Add file and stdin input handling
+- Create proper error messages for malformed JSON
+- Support configurable indentation via `-indent` flag
+- Basic testing with common JSON structures
+- Generate single binary with `go build`
+
+**Deliverable**: Working CLI that formats JSON with proper indentation
+
+### Phase 2: Enhancement & Polish (Week 2)
+**Files**: Add `highlighter.go`, `config.go`, enhance existing files
+
+- Implement syntax highlighting with color coding
+- Add command-line options: `-no-color`, `-compact`, `-sort-keys`
+- Improve error messages with line/column information
+- Add comprehensive test suite covering edge cases
+- Create README with usage examples and installation instructions
+- Cross-platform binary builds for Linux, macOS, Windows
+
+**Deliverable**: Production-ready CLI tool with syntax highlighting and configuration options
+
+### Phase 3: Distribution & Documentation
+- Package binaries for different platforms
+- Create simple installation script or package manager integration
+- Add man page documentation
+- Performance testing with large JSON files
+- Community feedback integration and bug fixes
+
+## File Structure
+```
+jpp/
+├── main.go
+├── input.go
+├── parser.go
+├── formatter.go
+├── highlighter.go
+├── config.go
+├── errors.go
+├── main_test.go
+├── formatter_test.go
+├── go.mod
+├── go.sum
+└── README.md
+```
+
+## Success Metrics
+- Single binary under 10MB
+- Handles JSON files up to 100MB efficiently
+- Zero-configuration usage out of the box
+- Installation in under 30 seconds
+- Compatible with standard Unix pipeline workflows
+
+This MVP focuses exclusively on the core value proposition: fast, readable JSON formatting with syntax highlighting, avoiding feature creep while delivering immediate developer productivity gains.
+
+---
+
+## Core Features (14 total)
+
+### Feature 1: Key Components
+**Description**: 
+
+**Test Steps**:
+1. Verify the feature works as described
+2. Check for edge cases and error handling
+
+### Feature 2: Input Handler (`input.go`)
+**Description**: Manages input source detection and reading. Automatically detects whether input comes from stdin, file argument, or piped data. Handles encoding detection (UTF-8, UTF-16) using Go's `unicode/utf8` pac
+
+**Test Steps**:
+1. Verify the feature works as described
+2. Check for edge cases and error handling
+
+### Feature 3: JSON Parser (`parser.go`)
+**Description**: Wraps Go's standard `json.Unmarshal` with enhanced error reporting. Validates JSON syntax and provides meaningful error messages with line/column numbers for malformed input. Returns structured data a
+
+**Test Steps**:
+1. Verify the feature works as described
+2. Check for edge cases and error handling
+
+### Feature 4: Formatter (`formatter.go`)
+**Description**: Core formatting engine that traverses parsed JSON structure recursively. Implements configurable indentation (default 2 spaces), handles nested objects/arrays, and maintains proper JSON syntax. Produc
+
+**Test Steps**:
+1. Verify the feature works as described
+2. Check for edge cases and error handling
+
+### Feature 5: Syntax Highlighter (`highlighter.go`)
+**Description**: Applies ANSI color codes to different JSON elements using the `color` package. Color scheme: blue for keys, green for strings, yellow for numbers, red for booleans/null, white for structural character
+
+**Test Steps**:
+1. Verify the feature works as described
+2. Check for edge cases and error handling
+
+### Feature 6: CLI Controller (`main.go`)
+**Description**: Entry point handling command-line arguments, orchestrating the pipeline, and managing error output. Implements standard Unix exit codes (0 for success, 1 for errors). Provides help text and version in
+
+**Test Steps**:
+1. Verify the feature works as described
+2. Check for edge cases and error handling
+
+### Feature 7: Configuration (`config.go`)
+**Description**: Simple struct-based configuration for formatting options (indent size, color scheme, compact mode). No external config files - all options via CLI flags. Includes sensible defaults for immediate usabi
+
+**Test Steps**:
+1. Verify the feature works as described
+2. Check for edge cases and error handling
+
+### Feature 8: Error Handler (`errors.go`)
+**Description**: Centralized error handling with user-friendly messages. Wraps technical JSON parsing errors into readable format. Handles common scenarios like empty input, invalid JSON, and file not found.
+
+**Test Steps**:
+1. Verify the feature works as described
+2. Check for edge cases and error handling
+
+### Feature 9: Implementation Phases
+**Description**: 
+
+**Test Steps**:
+1. Verify the feature works as described
+2. Check for edge cases and error handling
+
+### Feature 10: Phase 1: Core Functionality (Week 1)
+**Description**: **Files**: `main.go`, `input.go`, `parser.go`, `formatter.go`, `errors.go`
+**Requirements**:
+- Implement basic JSON parsing and pretty-printing
+- Add file and stdin input handling
+- Create proper error messages for malformed JSON
+- Support configurable indentation via `-indent` flag
+- Basic testing with common JSON structures
+- Generate single binary with `go build`
+
+**Test Steps**:
+1. Verify the feature works as described
+2. Check for edge cases and error handling
+
+### Feature 11: Phase 2: Enhancement & Polish (Week 2)
+**Description**: **Files**: Add `highlighter.go`, `config.go`, enhance existing files
+**Requirements**:
+- Implement syntax highlighting with color coding
+- Add command-line options: `-no-color`, `-compact`, `-sort-keys`
+- Improve error messages with line/column information
+- Add comprehensive test suite covering edge cases
+- Create README with usage examples and installation instructions
+- Cross-platform binary builds for Linux, macOS, Windows
+
+**Test Steps**:
+1. Verify the feature works as described
+2. Check for edge cases and error handling
+
+### Feature 12: Phase 3: Distribution & Documentation
+**Description**: - Package binaries for different platforms
+**Requirements**:
+- Package binaries for different platforms
+- Create simple installation script or package manager integration
+- Add man page documentation
+- Performance testing with large JSON files
+- Community feedback integration and bug fixes
+
+**Test Steps**:
+1. Verify the feature works as described
+2. Check for edge cases and error handling
+
+### Feature 13: File Structure
+**Description**: ```
+jpp/
+├── main.go
+├── input.go
+├── parser.go
+├── formatter.go
+├── highlighter.go
+├── config.go
+├── errors.go
+├── main_test.go
+├── formatter_test.go
+├── go.mod
+├── go.sum
+└── README.md
+```
+
+**Test Steps**:
+1. Verify the feature works as described
+2. Check for edge cases and error handling
+
+### Feature 14: Success Metrics
+**Description**: - Single binary under 10MB
+**Requirements**:
+- Single binary under 10MB
+- Handles JSON files up to 100MB efficiently
+- Zero-configuration usage out of the box
+- Installation in under 30 seconds
+- Compatible with standard Unix pipeline workflows
+
+**Test Steps**:
+1. Verify the feature works as described
+2. Check for edge cases and error handling
+
+
+---
+
+## File Structure
+
+```
+# src
+  main.go
+  internal/printer/printer.go
+  internal/highlighter/highlighter.go
+  internal/config/config.go
+# tests
+  main_test.go
+  internal/printer/printer_test.go
+  internal/highlighter/highlighter_test.go
+# docs
+  README.md
+  docs/usage.md
+# config
+  go.mod
+  go.sum
+  .gitignore
+  Makefile
+```
+
+---
+
+## Success Criteria
+
+1. Key Components works as specified
+2. Input Handler (`input.go`) works as specified
+3. JSON Parser (`parser.go`) works as specified
+4. Formatter (`formatter.go`) works as specified
+5. Syntax Highlighter (`highlighter.go`) works as specified
+6. CLI Controller (`main.go`) works as specified
+7. Configuration (`config.go`) works as specified
+8. Error Handler (`errors.go`) works as specified
+9. Implementation Phases works as specified
+10. Phase 1: Core Functionality (Week 1) works as specified
+11. Phase 2: Enhancement & Polish (Week 2) works as specified
+12. Phase 3: Distribution & Documentation works as specified
+13. File Structure works as specified
+14. Success Metrics works as specified
+15. No console errors in normal usage
+16. App runs and serves correctly via init.sh
+
+---
+
+## Constraints & Notes
+
+- This is an MVP — keep scope minimal and focused
+- Single developer, bounded build time
+- Estimated build effort: 12 hours

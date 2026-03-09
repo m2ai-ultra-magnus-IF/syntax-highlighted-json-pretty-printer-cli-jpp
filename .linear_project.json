@@ -1,0 +1,83 @@
+{
+  "initialized": true,
+  "created_at": "2026-03-09T13:25:37Z",
+  "team_key": "M2A",
+  "team_name": "M2AI_Workspace",
+  "project_id": "4c268581-f291-497a-9005-30c3eac0401f",
+  "project_name": "jpp - Syntax-Highlighted JSON Pretty Printer",
+  "project_slug": "db5c76ae64b5",
+  "meta_issue_id": "M2A-204",
+  "total_issues": 14,
+  "issues": [
+    {
+      "id": "M2A-190",
+      "title": "Key Components - Overall Architecture",
+      "priority": "urgent"
+    },
+    {
+      "id": "M2A-191",
+      "title": "Input Handler (input.go) - Source Detection and Encoding",
+      "priority": "urgent"
+    },
+    {
+      "id": "M2A-192",
+      "title": "JSON Parser (parser.go) - Enhanced Error Reporting",
+      "priority": "urgent"
+    },
+    {
+      "id": "M2A-193",
+      "title": "Formatter (formatter.go) - Recursive JSON Formatting",
+      "priority": "urgent"
+    },
+    {
+      "id": "M2A-194",
+      "title": "Syntax Highlighter (highlighter.go) - ANSI Color Codes",
+      "priority": "high"
+    },
+    {
+      "id": "M2A-195",
+      "title": "CLI Controller (main.go) - Entry Point and Orchestration",
+      "priority": "urgent"
+    },
+    {
+      "id": "M2A-196",
+      "title": "Configuration (config.go) - Formatting Options",
+      "priority": "high"
+    },
+    {
+      "id": "M2A-197",
+      "title": "Error Handler (errors.go) - Centralized Error Handling",
+      "priority": "high"
+    },
+    {
+      "id": "M2A-198",
+      "title": "Implementation Phases - Overall Strategy",
+      "priority": "high"
+    },
+    {
+      "id": "M2A-199",
+      "title": "Phase 1: Core Functionality - MVP Implementation",
+      "priority": "urgent"
+    },
+    {
+      "id": "M2A-200",
+      "title": "Phase 2: Enhancement & Polish - Features and Tests",
+      "priority": "high"
+    },
+    {
+      "id": "M2A-201",
+      "title": "Phase 3: Distribution & Documentation - Release Preparation",
+      "priority": "medium"
+    },
+    {
+      "id": "M2A-202",
+      "title": "File Structure - Project Organization",
+      "priority": "medium"
+    },
+    {
+      "id": "M2A-203",
+      "title": "Success Metrics - Performance and Quality Standards",
+      "priority": "medium"
+    }
+  ]
+}

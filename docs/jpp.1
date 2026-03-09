@@ -1,0 +1,148 @@
+.TH JPP 1 "March 2026" "jpp 1.0.0" "User Commands"
+.SH NAME
+jpp \- JSON Pretty Printer with syntax highlighting
+.SH SYNOPSIS
+.B jpp
+[\fIOPTIONS\fR] [\fIFILE\fR]
+.br
+.B echo
+'{...}' |
+.B jpp
+[\fIOPTIONS\fR]
+.SH DESCRIPTION
+.B jpp
+is a fast, beautiful command-line JSON formatter with syntax highlighting.
+It accepts JSON input from stdin or a file, validates it, and outputs a
+human-readable, syntax-highlighted version to the terminal.
+.PP
+The tool provides configurable indentation, compact mode, key sorting,
+and supports automatic encoding detection (UTF-8, UTF-16). It is designed
+to be Unix pipeline-compatible and integrates seamlessly into shell workflows.
+.SH OPTIONS
+.TP
+.BR \-indent " \fIN\fR"
+Number of spaces for indentation (0-16). Default: 2.
+When set to 0, objects and arrays are still pretty-printed with newlines
+but without leading indentation.
+.TP
+.BR \-compact
+Output compact JSON with no whitespace or newlines.
+Overrides the \fB-indent\fR setting. Useful for minimizing JSON size
+for transmission or storage.
+.TP
+.BR \-sort\-keys
+Sort object keys alphabetically. Ensures consistent output ordering
+for deterministic comparison or version control.
+.TP
+.BR \-no\-color
+Disable syntax highlighting. Useful when piping to files or when
+terminal color support is unavailable.
+.TP
+.BR \-version
+Display version information and exit.
+.TP
+.BR \-help
+Display usage information and exit.
+.SH SYNTAX HIGHLIGHTING
+When color output is enabled (default),
+.B jpp
+applies the following color scheme:
+.TP
+.B Blue
+Object keys
+.TP
+.B Green
+String values
+.TP
+.B Yellow
+Numeric values
+.TP
+.B Red
+Boolean values (true/false) and null
+.TP
+.B White
+Structural characters (braces, brackets, colons, commas)
+.PP
+Colors are automatically disabled when output is not a TTY (e.g., when
+piping to a file).
+.SH EXAMPLES
+.TP
+.B Basic usage with stdin:
+echo '{"name":"John","age":30}' | jpp
+.TP
+.B Format a JSON file:
+jpp data.json
+.TP
+.B Custom indentation:
+jpp -indent 4 data.json
+.TP
+.B Compact output (minify):
+jpp -compact data.json > minified.json
+.TP
+.B Sort keys alphabetically:
+jpp -sort-keys data.json
+.TP
+.B Disable colors for piping:
+jpp -no-color data.json > formatted.json
+.TP
+.B Combine options:
+jpp -indent 4 -sort-keys -no-color data.json
+.TP
+.B Use in a pipeline:
+curl -s https://api.example.com/data | jpp
+.TP
+.B Validate JSON syntax:
+cat suspicious.json | jpp > /dev/null && echo "Valid JSON"
+.SH EXIT STATUS
+.TP
+.B 0
+Success
+.TP
+.B 1
+Error (invalid JSON, file not found, invalid options, etc.)
+.SH ENCODING SUPPORT
+.B jpp
+automatically detects and handles:
+.TP
+.B UTF-8
+Standard Unicode encoding (default)
+.TP
+.B UTF-16 LE/BE
+Both little-endian and big-endian variants with BOM detection
+.PP
+All output is generated in UTF-8 encoding.
+.SH ERROR HANDLING
+.B jpp
+provides detailed error messages for common issues:
+.TP
+.B Invalid JSON syntax
+Reports the position and nature of syntax errors
+.TP
+.B File not found
+Clear indication when input files cannot be read
+.TP
+.B Invalid options
+Validation errors for out-of-range parameters
+.TP
+.B Nesting depth exceeded
+Protection against deeply nested structures (max 1000 levels)
+.SH ENVIRONMENT
+.TP
+.B NO_COLOR
+If set, disables color output (same as \fB-no-color\fR flag)
+.SH FILES
+The binary is typically installed to
+.I /usr/local/bin/jpp
+.SH BUGS
+Report bugs to: https://github.com/yourusername/jpp/issues
+.SH AUTHOR
+Written by jpp contributors.
+.SH COPYRIGHT
+Copyright (c) 2026. Licensed under the MIT License.
+.SH SEE ALSO
+.BR jq (1),
+.BR json (1),
+.BR python (1)
+(with -m json.tool)
+.PP
+Full documentation: https://github.com/yourusername/jpp
